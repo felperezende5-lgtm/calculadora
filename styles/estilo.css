@@ -1,3 +1,9 @@
+/* --- Estilos Base (Desktop/Geral) --- */
+body {
+    background-color: white; /* Cor padrão */
+    transition: background-color 0.3s;
+}
+
 input {
     display: block;
     padding: 10px;
@@ -14,15 +20,44 @@ input:focus {
     outline: none;
 }
 
-/* Corrigido: Seletor de classe com ponto */
 .hidden {
     display: none;
 }
 
-.lucro-alto {
-    color: #28a745; /* Verde */
+/* Cores de lucro padrão */
+.lucro-alto { color: #28a745; }
+.lucro-baixo { color: #dc3545; }
+
+/* --- Cores Dinâmicas por Tamanho de Tela --- */
+
+/* Celular (Até 480px) */
+@media (max-width: 480px) {
+    body {
+        background-color: green;
+        font-size: 24px;
+    }
+    input {
+        border-color: darkgreen; /* Borda combina com o tema */
+        width: 90%; /* Ajuste para telas pequenas */
+    }
+    .lucro-alto { color: #ccffcc; } /* Verde claro para ler melhor no fundo verde */
 }
 
-.lucro-baixo {
-    color: #dc3545; /* Vermelho */
+/* Tablet (481px até 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    body {
+        background-color: blue;
+        font-size: 20px;
+    }
+    input {
+        border-color: darkblue;
+    }
+    .lucro-alto { color: #add8e6; } /* Azul claro para contraste */
+}
+
+/* Telas Grandes (Acima de 769px) - Exemplo opcional */
+@media (min-width: 769px) {
+    body {
+        background-color: #f4f4f4;
+    }
 }
